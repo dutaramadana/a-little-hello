@@ -1,0 +1,432 @@
+// Every message continues the sentence "Good <time of day>, ..."
+const messages = {
+  any: [
+    "may good things happen to you.",
+    "you're doing better than you think.",
+    "the world is a little brighter with you in it.",
+    "be gentle with yourself today.",
+    "small steps still move you forward.",
+    "you deserve the same kindness you give to others.",
+    "your effort matters, even when no one sees it.",
+    "it's okay to not have everything figured out.",
+    "you are allowed to rest.",
+    "someone out there is really glad you exist.",
+    "be proud of how far you've come.",
+    "your pace is perfectly fine.",
+    "you are more than what you get done.",
+    "you've made it through every hard day so far.",
+    "may you find a little reason to smile.",
+    "you are enough, just as you are.",
+    "keep going, you're closer than you think.",
+    "thank you for not giving up.",
+    "you matter more than you know.",
+    "it's okay to ask for help.",
+    "your feelings are valid.",
+    "you are not behind, you are on your own path.",
+    "may kindness find its way to you.",
+    "you are worthy of good things.",
+    "mistakes just mean you're trying.",
+    "you bring something special to this world.",
+    "one bad day doesn't define you.",
+    "there's no one else quite like you.",
+    "you're allowed to start over as many times as you need.",
+    "may your heart feel light.",
+    "you are growing, even if you can't see it yet.",
+    "your kindness makes a difference.",
+    "you are loved more than you realize.",
+    "you don't need to earn your rest.",
+    "it's okay to go slow.",
+    "you're stronger than you feel right now.",
+    "may peace find you wherever you are.",
+    "good things take time, and so do you.",
+    "you are doing the best you can, and that's enough.",
+    "your story isn't over yet.",
+    "you're allowed to be proud of small wins.",
+    "you make the people around you better.",
+    "may you be surrounded by people who care.",
+    "the hard part won't last forever.",
+    "you've got this, one breath at a time.",
+    "there's still so much good waiting for you.",
+    "don't forget to be kind to yourself too.",
+    "you are a good person trying your best.",
+    "may something make you laugh soon.",
+    "your presence is a gift.",
+    "it's okay to take a break from being strong.",
+    "you are not alone in this.",
+    "your dreams are worth chasing.",
+    "may you feel safe and at ease.",
+    "the little things you do really count.",
+    "you're allowed to change your mind.",
+    "you deserve some good news.",
+    "you're handling more than people know.",
+  ],
+
+  // Old sayings from civilizations around the world.
+  // `original` (optional) is shown in its own language under the message, followed by `source`.
+  ancient: [
+    { text: "this too shall pass.", original: "این نیز بگذرد", source: "Persian proverb" },
+    { text: "remember to live.", original: "Memento vivere", source: "Latin" },
+    { text: "through adversity to the stars.", original: "Per aspera ad astra", source: "Latin" },
+    { text: "while there's breath, there's hope.", original: "Dum spiro, spero", source: "Latin" },
+    { text: "make haste slowly.", original: "Festina lente", source: "Latin" },
+    { text: "some things are solved by walking.", original: "Solvitur ambulando", source: "Latin" },
+    { text: "love conquers all.", original: "Omnia vincit amor", source: "Virgil" },
+    { text: "fortune favors the bold.", original: "Audentes fortuna iuvat", source: "Virgil" },
+    { text: "you can, because you believe you can.", original: "Possunt, quia posse videntur", source: "Virgil" },
+    { text: "perhaps one day even this will be a joy to remember.", original: "Forsan et haec olim meminisse iuvabit", source: "Virgil" },
+    { text: "never despair.", original: "Nil desperandum", source: "Horace" },
+    { text: "remember to keep a calm mind in hard times.", original: "Aequam memento rebus in arduis servare mentem", source: "Horace" },
+    { text: "we suffer more often in imagination than in reality.", original: "Saepius opinione quam re laboramus", source: "Seneca" },
+    { text: "if you wish to be loved, love.", original: "Si vis amari, ama", source: "Seneca" },
+    { text: "wherever there is a person, there is room for kindness.", original: "Ubicumque homo est, ibi beneficii locus est", source: "Seneca" },
+    { text: "very little is needed to make a happy life.", source: "Marcus Aurelius" },
+    { text: "don't spoil what you have by wanting what you don't.", source: "Epicurus" },
+    { text: "be strong, my heart, you have endured worse than this.", original: "τέτλαθι δή, κραδίη", source: "Homer, Odyssey" },
+    { text: "everything flows.", original: "Πάντα ῥεῖ", source: "Heraclitus" },
+    { text: "slow and steady wins the race.", source: "Aesop's Fables" },
+    { text: "a journey of a thousand miles begins with a single step.", original: "千里之行，始於足下", source: "Laozi" },
+    { text: "whoever knows they have enough is rich.", original: "知足者富", source: "Laozi" },
+    { text: "is it not a joy to have friends come from afar?", original: "有朋自遠方來，不亦樂乎", source: "Confucius" },
+    { text: "dripping water wears through stone.", original: "水滴石穿", source: "Chinese proverb" },
+    { text: "a loss may turn out to be a blessing.", original: "塞翁失馬，焉知非福", source: "Chinese proverb" },
+    { text: "fall seven times, stand up eight.", original: "七転び八起き", source: "Japanese proverb" },
+    { text: "after the rain, the ground grows firmer.", original: "雨降って地固まる", source: "Japanese proverb" },
+    { text: "treasure this moment, it comes only once.", original: "一期一会", source: "Japanese saying" },
+    { text: "may all beings be happy.", original: "सर्वे भवन्तु सुखिनः", source: "Sanskrit prayer" },
+    { text: "the whole world is one family.", original: "वसुधैव कुटुम्बकम्", source: "Maha Upanishad" },
+    { text: "follow your heart as long as you live.", source: "Ptahhotep, Ancient Egypt" },
+    { text: "make holiday, and do not tire of it.", source: "Harper's Song, Ancient Egypt" },
+    { text: "people are each other's joy.", original: "Maðr er manns gaman", source: "Hávamál, Old Norse" },
+    { text: "people live in each other's shelter.", original: "Ar scáth a chéile a mhaireann na daoine", source: "Irish proverb" },
+    { text: "a person is a person through other people.", original: "Umuntu ngumuntu ngabantu", source: "Zulu proverb" },
+    { text: "slowly, as long as you get there.", original: "Alon-alon asal kelakon", source: "Javanese proverb" },
+    { text: "hardship first, and joy will follow.", original: "Bersakit-sakit dahulu, bersenang-senang kemudian", source: "Malay pantun" },
+  ],
+  morning: [
+    "may today be kind to you.",
+    "a fresh start is waiting for you.",
+    "may your coffee be warm and your worries be small.",
+    "today is a new page, write it gently.",
+    "you woke up, and that's already a win.",
+    "may the sun bring you something to look forward to.",
+    "take a deep breath, today is yours.",
+    "start slow, there's no rush.",
+    "may your breakfast be tasty and your day be easy.",
+    "new day, new chances.",
+    "may today hold a nice surprise for you.",
+    "you're ready for whatever today brings.",
+    "let yesterday stay in yesterday.",
+    "may your morning be as bright as you are.",
+    "may something good find you today.",
+    "don't forget to drink some water.",
+    "remember to stretch a little.",
+    "may your to-do list be kind to you.",
+    "tackle one thing at a time, no need to rush.",
+    "may the people you meet today be kind.",
+    { text: "seize the day.", original: "Carpe diem", source: "Horace" },
+    { text: "of each day make a feast of rejoicing.", source: "Epic of Gilgamesh, Mesopotamia" },
+  ],
+  afternoon: [
+    "hope your day is going gently.",
+    "you're doing great so far.",
+    "it's a good day to be proud of yourself.",
+    "don't forget to eat something good.",
+    "take a little break, you've earned it.",
+    "step away from the screen for a moment.",
+    "refuel, you've been working hard.",
+    "a good meal can fix a lot of things.",
+    "pause, breathe, then carry on.",
+    "you've already done so much today.",
+    "may the second half of your day be lighter.",
+    "a glass of water and a deep breath might help.",
+    "the day isn't over, good things can still happen.",
+    "keep going, you're almost through today.",
+    "a little snack and a short stretch might do wonders.",
+    "you've come this far today, be proud.",
+    "it's okay if the day didn't go as planned.",
+    "may the rest of your afternoon be smooth.",
+    "slow down if you need to, the day can wait.",
+    "a cup of tea might be a good idea right now.",
+    "you're closer to the end of the day than the start.",
+    "may the afternoon sun warm your heart.",
+  ],
+  evening: [
+    "you did enough today.",
+    "let the day go, you did your best.",
+    "may your evening be slow and peaceful.",
+    "time to rest, you've earned it.",
+    "may dinner be warm and the company be kind.",
+    "be proud of what you did today, big or small.",
+    "let your shoulders drop, the day is done.",
+    "whatever didn't get done can wait until tomorrow.",
+    "may the sunset remind you that endings can be beautiful.",
+    "treat yourself to something nice tonight.",
+    "you showed up today, and that matters.",
+    "may your evening be full of little comforts.",
+  ],
+  night: [
+    "rest well, tomorrow can wait.",
+    "may your dreams be soft and kind.",
+    "whatever happened today, you made it through.",
+    "it's okay to put the worries down for tonight.",
+    "sleep well, you deserve it.",
+    "tomorrow is a brand new chance.",
+    "close your eyes, you're safe now.",
+    "the stars are out, and it's your turn to rest.",
+    "the moon is keeping watch, you can let go now.",
+    "be kind to your tired heart tonight.",
+    "may you wake up feeling refreshed.",
+    "don't stay up too late, okay?",
+    "thank you for getting through another day.",
+    "may tonight be quiet and gentle with you.",
+    "the worries can wait until tomorrow, or forever.",
+  ],
+};
+
+// Greetings — the part between *asterisks* is shown in the accent color.
+// Each one ends with a comma, because the message continues the sentence.
+// Half of the visits get "Good <time of day>,", the other half a friendly hello.
+const friendlyGreetings = ["Hello *there*,", "Hey *there*,", "Oh, *hello*,", "*Hey*,", "*Hi*,"];
+
+// Only used for people who have been here before
+const returningGreetings = ["Welcome *back*,", "Hello *again*,", "Good to see you *again*,"];
+
+const favicons = {
+  morning: "🌅",
+  afternoon: "☀️",
+  evening: "🌇",
+  night: "🌙",
+};
+
+// Scripts that look wrong when slanted: Persian, Devanagari, Japanese, Chinese
+const UPRIGHT_SCRIPTS = /[؀-ۿऀ-ॿ぀-ヿ㐀-鿿]/;
+
+const mainEl = document.querySelector("main");
+const greetingEl = document.getElementById("greeting");
+const quoteEl = document.getElementById("quote");
+const messageEl = document.getElementById("message");
+const originEl = document.getElementById("origin");
+const dateEl = document.getElementById("date");
+const anotherBtn = document.getElementById("another");
+const sparkleEl = anotherBtn.querySelector(".sparkle");
+const orbEl = document.getElementById("orb");
+const starsEl = document.getElementById("stars");
+const faviconEl = document.getElementById("favicon");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+let currentPeriod = null;
+let currentMessage = "";
+let isChanging = false;
+
+// Decided once per visit, so the greeting stays put while the messages change
+const isReturningVisitor = rememberVisit();
+const useTimeGreeting = Math.random() < 0.5;
+const friendlyGreeting = randomItem(
+  isReturningVisitor ? [...friendlyGreetings, ...returningGreetings] : friendlyGreetings
+);
+
+function getPeriod(hour) {
+  if (hour >= 5 && hour < 12) return "morning";
+  if (hour >= 12 && hour < 17) return "afternoon";
+  if (hour >= 17 && hour < 21) return "evening";
+  return "night"; // 21:00 – 04:59
+}
+
+function randomItem(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+// Returns true if this browser has opened the page before, then remembers this visit.
+// Only a "yes" flag is kept in the visitor's own browser; nothing is sent anywhere.
+function rememberVisit() {
+  try {
+    const hasVisited = localStorage.getItem("hello-visited") === "yes";
+    localStorage.setItem("hello-visited", "yes");
+    return hasVisited;
+  } catch {
+    return false; // storage blocked (e.g. some private modes) — treat as a first visit
+  }
+}
+
+// "Morning, *sunshine*," → Morning, <em>sunshine</em>,
+function renderGreeting(template) {
+  const parts = template.split("*").map((part, i) => {
+    if (i % 2 === 0) return part;
+    const em = document.createElement("em");
+    em.textContent = part;
+    return em;
+  });
+  greetingEl.replaceChildren(...parts);
+  document.title = template.replaceAll("*", "").replace(/,$/, ""); // "Morning, sunshine"
+}
+
+// Entries are either a plain string or an object { text, original?, source }
+function pickMessage(period) {
+  const pool = [...messages.any, ...messages.ancient, ...messages[period]]
+    .map((entry) => (typeof entry === "string" ? { text: entry } : entry))
+    .filter((entry) => entry.text !== currentMessage);
+  return randomItem(pool);
+}
+
+function renderMessage(entry, startDelay = 0) {
+  currentMessage = entry.text;
+
+  // Wrap each word in a span so they can float in one after another
+  const words = entry.text.split(" ");
+  messageEl.replaceChildren();
+  words.forEach((word, i) => {
+    const span = document.createElement("span");
+    span.className = "word";
+    span.textContent = word;
+    span.style.animationDelay = `${startDelay + i * 60}ms`;
+    messageEl.append(span);
+    if (i < words.length - 1) messageEl.append(" ");
+  });
+
+  // For old sayings, show the original words and where they come from
+  originEl.replaceChildren();
+  if (entry.source) {
+    const inner = document.createElement("span");
+    inner.className = "origin-inner";
+    inner.style.animationDelay = `${startDelay + words.length * 60 + 250}ms`;
+
+    if (entry.original) {
+      const original = document.createElement("bdi"); // keeps right-to-left text (Persian) in place
+      original.className = "origin-original";
+      if (UPRIGHT_SCRIPTS.test(entry.original)) original.classList.add("is-upright");
+      original.textContent = entry.original;
+      inner.append(original, " — ");
+    }
+
+    const source = document.createElement("span");
+    source.className = "origin-source";
+    source.textContent = entry.source;
+    inner.append(source);
+    originEl.append(inner);
+  }
+}
+
+function changeMessage() {
+  if (isChanging) return;
+  isChanging = true;
+  quoteEl.classList.add("is-leaving");
+  setTimeout(() => {
+    renderMessage(pickMessage(currentPeriod));
+    quoteEl.classList.remove("is-leaving");
+    isChanging = false;
+    placeOrb(new Date()); // a longer message can push the text up — make room if needed
+  }, 350);
+}
+
+// The sun crosses the sky from 05:00 to 21:00, the moon from 21:00 to 05:00
+function placeOrb(now, jump = false) {
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  const isNight = minutes >= 21 * 60 || minutes < 5 * 60;
+  const start = isNight ? 21 * 60 : 5 * 60;
+  const length = isNight ? 8 * 60 : 16 * 60;
+  const progress = ((minutes - start + 24 * 60) % (24 * 60)) / length;
+
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const radius = orbEl.offsetWidth / 2;
+  const gap = 16;
+
+  // An arc: low at the sides, high in the middle
+  const x = (0.08 + progress * 0.84) * width;
+  let y = (0.5 - 0.4 * Math.sqrt(Math.sin(progress * Math.PI))) * height;
+
+  // Never cover the text: while above the text column, stay above the top of the content
+  const column = messageEl.getBoundingClientRect();
+  const contentTop = mainEl.getBoundingClientRect().top;
+  const isOverText = x + radius > column.left - gap && x - radius < column.right + gap;
+  if (isOverText) y = Math.min(y, contentTop - gap - radius);
+  y = Math.max(y, -radius * 0.4); // on very short screens, just peek in from the top
+
+  if (jump) orbEl.classList.add("no-transition");
+  orbEl.style.left = `${x}px`;
+  orbEl.style.top = `${y}px`;
+  if (jump) {
+    void orbEl.offsetWidth; // apply the new position before re-enabling the slide
+    orbEl.classList.remove("no-transition");
+  }
+}
+
+function createStars(count) {
+  const fragment = document.createDocumentFragment();
+  for (let i = 0; i < count; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.style.left = `${Math.random() * 100}%`;
+    star.style.top = `${Math.random() * 80}%`;
+    star.style.setProperty("--size", `${(Math.random() * 2 + 1).toFixed(1)}px`);
+    star.style.setProperty("--duration", `${(Math.random() * 3 + 2).toFixed(1)}s`);
+    star.style.animationDelay = `${(-Math.random() * 5).toFixed(1)}s`;
+    fragment.append(star);
+  }
+  starsEl.append(fragment);
+}
+
+function setFavicon(period) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${favicons[period]}</text></svg>`;
+  faviconEl.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+function update() {
+  const now = new Date();
+  const period = getPeriod(now.getHours());
+  const periodChanged = period !== currentPeriod;
+
+  dateEl.textContent =
+    now.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" }) +
+    " · " +
+    now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+
+  placeOrb(now, periodChanged);
+
+  if (periodChanged) {
+    const isFirstLoad = currentPeriod === null;
+    currentPeriod = period;
+    document.body.dataset.period = period;
+    renderGreeting(useTimeGreeting ? `Good *${period}*,` : friendlyGreeting);
+    setFavicon(period);
+
+    if (isFirstLoad) renderMessage(pickMessage(period), 550);
+    else changeMessage();
+  }
+}
+
+// Re-check right when each new minute starts, so the clock and greeting stay accurate
+function scheduleNextMinute() {
+  const now = new Date();
+  const msUntilNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds();
+  setTimeout(() => {
+    update();
+    scheduleNextMinute();
+  }, msUntilNextMinute);
+}
+
+anotherBtn.addEventListener("click", () => {
+  changeMessage();
+  if (!reducedMotion.matches) {
+    sparkleEl.animate(
+      [
+        { transform: "rotate(0deg) scale(1)" },
+        { transform: "rotate(180deg) scale(1.3)" },
+        { transform: "rotate(360deg) scale(1)" },
+      ],
+      { duration: 700, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)" }
+    );
+  }
+});
+
+window.addEventListener("resize", () => placeOrb(new Date(), true));
+document.fonts?.ready.then(() => placeOrb(new Date())); // text size settles once fonts load
+
+createStars(90);
+update();
+scheduleNextMinute();
+
+// Turn on smooth color fades only after the first frame is drawn
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => document.body.classList.remove("is-loading"));
+});

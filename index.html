@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello, you</title>
+  <meta name="description" content="A little wholesome note for whoever needs it.">
+  <link rel="icon" id="favicon" href="data:,">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading" data-period="afternoon">
+  <!-- Background: sky, stars, sun/moon, clouds -->
+  <div class="sky" aria-hidden="true">
+    <div class="stars" id="stars">
+      <span class="shooting-star"></span>
+    </div>
+    <div class="orb" id="orb"></div>
+    <div class="cloud" style="--top: 14%; --x: 8%;  --w: 280px; --speed: 150s; --delay: -40s"></div>
+    <div class="cloud" style="--top: 36%; --x: 70%; --w: 180px; --speed: 190s; --delay: -125s"></div>
+    <div class="cloud" style="--top: 74%; --x: 30%; --w: 240px; --speed: 170s; --delay: -85s"></div>
+  </div>
+
+  <main>
+    <p class="date reveal" id="date" style="--delay: 0ms"></p>
+    <h1 class="greeting reveal" id="greeting" style="--delay: 150ms">Hello <em>there</em>,</h1>
+    <div class="quote" id="quote" aria-live="polite">
+      <p class="message" id="message">may good things happen to you.</p>
+      <p class="origin" id="origin"></p>
+    </div>
+    <button type="button" class="another reveal" id="another" style="--delay: 1000ms">
+      <svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10Z"/>
+      </svg>
+      Tell me another
+    </button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
