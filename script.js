@@ -218,6 +218,9 @@ let currentPeriod = null;
 let currentMessage = "";
 let isChanging = false;
 
+// The key is prefixed with the repo name: all GitHub Pages sites of one account share storage.
+const VISITED_KEY = "a-little-hello:visited";
+
 // Decided once per visit, so the greeting stays put while the messages change
 const isReturningVisitor = rememberVisit();
 const useTimeGreeting = Math.random() < 0.5;
@@ -240,8 +243,8 @@ function randomItem(list) {
 // Only a "yes" flag is kept in the visitor's own browser; nothing is sent anywhere.
 function rememberVisit() {
   try {
-    const hasVisited = localStorage.getItem("hello-visited") === "yes";
-    localStorage.setItem("hello-visited", "yes");
+    const hasVisited = localStorage.getItem(VISITED_KEY) === "yes";
+    localStorage.setItem(VISITED_KEY, "yes");
     return hasVisited;
   } catch {
     return false; // storage blocked (e.g. some private modes) — treat as a first visit
