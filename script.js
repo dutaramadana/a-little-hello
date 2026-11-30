@@ -59,6 +59,17 @@ const messages = {
     "you're allowed to change your mind.",
     "you deserve some good news.",
     "you're handling more than people know.",
+    "better days are already on their way to you.",
+    "the best parts of your life may still be ahead of you.",
+    "somewhere, something good is quietly growing for you.",
+    "flowers grow back, and so will you.",
+    "the sky has seen many storms, and it's still beautiful. So are you.",
+    "you are allowed to hope again.",
+    "the things you're worried about may turn out just fine.",
+    "there are people who would be so happy to hear from you.",
+    "you might be the reason someone smiled today.",
+    "hope looks good on you.",
+    "you were made for brighter days.",
   ],
 
   // Old sayings from civilizations around the world.
@@ -68,7 +79,6 @@ const messages = {
     { text: "remember to live.", original: "Memento vivere", source: "Latin" },
     { text: "through adversity to the stars.", original: "Per aspera ad astra", source: "Latin" },
     { text: "while there's breath, there's hope.", original: "Dum spiro, spero", source: "Latin" },
-    { text: "make haste slowly.", original: "Festina lente", source: "Latin" },
     { text: "some things are solved by walking.", original: "Solvitur ambulando", source: "Latin" },
     { text: "love conquers all.", original: "Omnia vincit amor", source: "Virgil" },
     { text: "fortune favors the bold.", original: "Audentes fortuna iuvat", source: "Virgil" },
@@ -80,7 +90,6 @@ const messages = {
     { text: "if you wish to be loved, love.", original: "Si vis amari, ama", source: "Seneca" },
     { text: "wherever there is a person, there is room for kindness.", original: "Ubicumque homo est, ibi beneficii locus est", source: "Seneca" },
     { text: "very little is needed to make a happy life.", source: "Marcus Aurelius" },
-    { text: "don't spoil what you have by wanting what you don't.", source: "Epicurus" },
     { text: "be strong, my heart, you have endured worse than this.", original: "τέτλαθι δή, κραδίη", source: "Homer, Odyssey" },
     { text: "everything flows.", original: "Πάντα ῥεῖ", source: "Heraclitus" },
     { text: "slow and steady wins the race.", source: "Aesop's Fables" },
@@ -95,12 +104,33 @@ const messages = {
     { text: "may all beings be happy.", original: "सर्वे भवन्तु सुखिनः", source: "Sanskrit prayer" },
     { text: "the whole world is one family.", original: "वसुधैव कुटुम्बकम्", source: "Maha Upanishad" },
     { text: "follow your heart as long as you live.", source: "Ptahhotep, Ancient Egypt" },
-    { text: "make holiday, and do not tire of it.", source: "Harper's Song, Ancient Egypt" },
     { text: "people are each other's joy.", original: "Maðr er manns gaman", source: "Hávamál, Old Norse" },
     { text: "people live in each other's shelter.", original: "Ar scáth a chéile a mhaireann na daoine", source: "Irish proverb" },
     { text: "a person is a person through other people.", original: "Umuntu ngumuntu ngabantu", source: "Zulu proverb" },
     { text: "slowly, as long as you get there.", original: "Alon-alon asal kelakon", source: "Javanese proverb" },
     { text: "hardship first, and joy will follow.", original: "Bersakit-sakit dahulu, bersenang-senang kemudian", source: "Malay pantun" },
+    { text: "those who are sincere will find what they seek.", original: "Sing sapa temen bakal tinemu", source: "Javanese proverb" },
+    { text: "no act of kindness, no matter how small, is ever wasted.", source: "Aesop's Fables" },
+    { text: "whoever keeps trying will find their way.", original: "مَنْ جَدَّ وَجَدَ", source: "Arabic proverb" },
+    { text: "shared joy is double joy, and shared sorrow is half a sorrow.", original: "Delad glädje är dubbel glädje, delad sorg är halv sorg", source: "Swedish proverb" },
+    { text: "no bad time lasts a hundred years.", original: "No hay mal que dure cien años", source: "Spanish proverb" },
+    { text: "may the road rise up to meet you, and the wind be always at your back.", original: "Go n-éirí an bóthar leat", source: "Irish blessing" },
+    { text: "even if the sky falls, there is always a way through.", original: "하늘이 무너져도 솟아날 구멍이 있다", source: "Korean proverb" },
+    { text: "good fortune comes to the home where there is laughter.", original: "笑う門には福来る", source: "Japanese proverb" },
+    { text: "when the worst is over, good times will come.", original: "否極泰來", source: "Chinese proverb" },
+    { text: "just when the road seems to end, a new village appears among the willows and flowers.", original: "山重水複疑無路，柳暗花明又一村", source: "Lu You, Song dynasty" },
+  ],
+
+  // Quotes from well-known people, shown the same way as the old sayings.
+  figures: [
+    { text: "there is nothing impossible to him who will try.", source: "Alexander the Great" },
+    { text: "you've made this day a special day, just by being you.", source: "Fred Rogers" },
+    { text: "there's no person in the whole world like you, and I like you just the way you are.", source: "Fred Rogers" },
+    { text: "think of all the beauty still left around you and be happy.", source: "Anne Frank" },
+    { text: "although the world is full of suffering, it is full also of the overcoming of it.", source: "Helen Keller" },
+    { text: "alone we can do so little; together we can do so much.", source: "Helen Keller" },
+    { text: "sometimes our light goes out, but is blown again into flame by an encounter with another human being.", source: "Albert Schweitzer" },
+    { text: "because you are alive, everything is possible.", source: "Thich Nhat Hanh" },
   ],
   morning: [
     "may today be kind to you.",
@@ -125,6 +155,8 @@ const messages = {
     "may the people you meet today be kind.",
     { text: "seize the day.", original: "Carpe diem", source: "Horace" },
     { text: "of each day make a feast of rejoicing.", source: "Epic of Gilgamesh, Mesopotamia" },
+    "every sunrise is proof that things can begin again.",
+    "the sun came back for you, just like it always does.",
   ],
   afternoon: [
     "hope your day is going gently.",
@@ -149,6 +181,7 @@ const messages = {
     "a cup of tea might be a good idea right now.",
     "you're closer to the end of the day than the start.",
     "may the afternoon sun warm your heart.",
+    "the best part of today might still be on its way.",
   ],
   evening: [
     "you did enough today.",
@@ -163,6 +196,9 @@ const messages = {
     "treat yourself to something nice tonight.",
     "you showed up today, and that matters.",
     "may your evening be full of little comforts.",
+    "look up for a moment, the sky is painting something just for you.",
+    "the day is softening, and you can too.",
+    { text: "clouds come floating into my life, no longer to carry rain or usher storm, but to add color to my sunset sky.", source: "Rabindranath Tagore" },
   ],
   night: [
     "rest well, tomorrow can wait.",
@@ -180,6 +216,10 @@ const messages = {
     "thank you for getting through another day.",
     "may tonight be quiet and gentle with you.",
     "the worries can wait until tomorrow, or forever.",
+    "even the longest night is followed by a morning.",
+    "the stars came out just to keep you company.",
+    { text: "isn't it nice to think that tomorrow is a new day with no mistakes in it yet?", source: "L.M. Montgomery, Anne of Green Gables" },
+    { text: "faith is the bird that feels the light and sings when the dawn is still dark.", source: "Rabindranath Tagore" },
   ],
 };
 
@@ -198,8 +238,8 @@ const favicons = {
   night: "🌙",
 };
 
-// Scripts that look wrong when slanted: Persian, Devanagari, Japanese, Chinese
-const UPRIGHT_SCRIPTS = /[؀-ۿऀ-ॿ぀-ヿ㐀-鿿]/;
+// Scripts that look wrong when slanted: Arabic/Persian, Devanagari, Japanese, Chinese, Korean
+const UPRIGHT_SCRIPTS = /[؀-ۿऀ-ॿ぀-ヿ㐀-鿿가-힣]/;
 
 const mainEl = document.querySelector("main");
 const greetingEl = document.getElementById("greeting");
@@ -265,7 +305,7 @@ function renderGreeting(template) {
 
 // Entries are either a plain string or an object { text, original?, source }
 function pickMessage(period) {
-  const pool = [...messages.any, ...messages.ancient, ...messages[period]]
+  const pool = [...messages.any, ...messages.ancient, ...messages.figures, ...messages[period]]
     .map((entry) => (typeof entry === "string" ? { text: entry } : entry))
     .filter((entry) => entry.text !== currentMessage);
   return randomItem(pool);
@@ -286,7 +326,7 @@ function renderMessage(entry, startDelay = 0) {
     if (i < words.length - 1) messageEl.append(" ");
   });
 
-  // For old sayings, show the original words and where they come from
+  // For old sayings and quotes, show the original words and where they come from
   originEl.replaceChildren();
   if (entry.source) {
     const inner = document.createElement("span");
