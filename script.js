@@ -1,5 +1,11 @@
-// Every message continues the sentence "Good <time of day>, ..."
+// Two moods:
+// - Warm ("Give me a hug", and the first message on every visit): any + ancient + figures
+//   + the list for the current time of day. These continue the sentence "Good <time of day>, ..."
+//   so they start lowercase.
+// - Cold ("Give me a push"): the `cold` list at the end. The page turns dark and the
+//   greeting is hidden, so these stand on their own and start with a capital letter.
 const messages = {
+  // ---------- Warm ----------
   any: [
     "may good things happen to you.",
     "you're doing better than you think.",
@@ -82,6 +88,10 @@ const messages = {
     "there's so much love out there with your name on it.",
     "the people who love you are cheering for you.",
     "you're going to be okay. Really.",
+    "it's hard, and you're doing it anyway.",
+    "the hard days are building a stronger you.",
+    "you're not stuck, you're just not done yet.",
+    "the first to apologize is the bravest. The first to forgive is the strongest. The first to forget is the happiest.",
   ],
 
   // Old sayings from civilizations around the world.
@@ -93,7 +103,6 @@ const messages = {
     { text: "while there's breath, there's hope.", original: "Dum spiro, spero", source: "Latin" },
     { text: "some things are solved by walking.", original: "Solvitur ambulando", source: "Latin" },
     { text: "love conquers all.", original: "Omnia vincit amor", source: "Virgil" },
-    { text: "fortune favors the bold.", original: "Audentes fortuna iuvat", source: "Virgil" },
     { text: "you can, because you believe you can.", original: "Possunt, quia posse videntur", source: "Virgil" },
     { text: "perhaps one day even this will be a joy to remember.", original: "Forsan et haec olim meminisse iuvabit", source: "Virgil" },
     { text: "never despair.", original: "Nil desperandum", source: "Horace" },
@@ -153,6 +162,7 @@ const messages = {
     { text: "often when you think you're at the end of something, you're at the beginning of something else.", source: "Fred Rogers" },
     { text: "in spite of everything, I still believe that people are really good at heart.", source: "Anne Frank" },
     { text: "laughter is sunshine; it chases winter from the human face.", original: "Le rire, c'est le soleil : il chasse l'hiver du visage humain", source: "Victor Hugo, Les Misérables" },
+    { text: "forgive others, not because they deserve forgiveness, but because you deserve peace.", source: "Jonathan Lockwood Huie" },
   ],
   morning: [
     "may today be kind to you.",
@@ -260,6 +270,80 @@ const messages = {
     { text: "tomorrow, a new wind will blow.", original: "明日は明日の風が吹く", source: "Japanese proverb" },
     { text: "a good laugh and a long sleep are the best cures in the doctor's book.", original: "Gáire maith agus codladh fada, an dá leigheas is fearr i leabhar an dochtúra", source: "Irish proverb" },
   ],
+
+  // ---------- Cold ----------
+  // Blunt, but never against the visitor: every line pushes toward something.
+  cold: [
+    // Blunt lines
+    "No one cares. Work harder.",
+    "Just do it. Nobody's watching anyway.",
+    "Some days even the devil sits back and admires your work.",
+    "The world doesn't owe you anything. Go earn it.",
+    "Nobody remembers who almost did it.",
+    "Nobody is impressed by your excuses.",
+    "Excuses feel comfortable, but they won't build what you want.",
+    "Wishing costs nothing, and gets you exactly that.",
+    "Comfort zones are nice. Nothing grows there.",
+    "You don't have to feel like it. You just have to do it.",
+    "Results don't care about your mood.",
+    "Discipline will carry you on the days motivation doesn't show up.",
+    "The clock is running. Are you?",
+    "Nobody wins by waiting. Go get it.",
+    "Stop waiting for the perfect moment. Start with this one.",
+    "Stop scrolling. Start doing.",
+    "Less overthinking, more doing. You already know what to do.",
+    "Someone with less is doing more right now.",
+    "If it were easy, everyone would do it.",
+    "Average is a choice. So is great.",
+    "You can complain, or you can climb. Pick one.",
+    "Choose the harder thing. You'll thank yourself later.",
+    "Nobody can do this part for you, and that's exactly why you'll be proud of it.",
+    "No one is coming to do it for you, so go show yourself what you can do.",
+    "Your future self is counting on what you do today.",
+    "The person you want to become is built on days like this.",
+    "Do it scared, do it tired, but do it.",
+    "Tired is allowed. Giving up on yourself isn't.",
+    "Cry if you need to. Then get back to work.",
+    "Rest if you must, but don't quit.",
+    "One more try. That's all you need right now.",
+    "You didn't come this far to only come this far.",
+    "Stop doubting yourself. You've already proven you can.",
+    "Prove them wrong. Better yet, prove yourself right.",
+    "You've survived worse. Now go win this one.",
+    "The comeback is always stronger than the setback.",
+    "It won't be easy, but it will be worth it.",
+    "The climb is steep because the view is worth it.",
+    "Sweat now, smile later.",
+
+    // Old sayings and ancient voices
+    { text: "Fortune favors the bold.", original: "Audentes fortuna iuvat", source: "Virgil" },
+    { text: "Hard work conquers everything.", original: "Labor omnia vincit", source: "Virgil" },
+    { text: "Whoever endures, wins.", original: "Vincit qui patitur", source: "Latin" },
+    { text: "Be patient and tough; someday this pain will be useful to you.", original: "Perfer et obdura; dolor hic tibi proderit olim", source: "Ovid" },
+    { text: "It's not because things are difficult that we don't dare; it's because we don't dare that they are difficult.", original: "Non quia difficilia sunt non audemus, sed quia non audemus difficilia sunt", source: "Seneca" },
+    { text: "Waste no more time arguing about what a good man should be. Be one.", source: "Marcus Aurelius" },
+    { text: "What stands in the way becomes the way.", source: "Marcus Aurelius" },
+    { text: "First say to yourself what you would be, and then do what you have to do.", source: "Epictetus" },
+    { text: "I will either find a way or make one.", original: "Aut viam inveniam aut faciam", source: "Hannibal" },
+    { text: "Whoever seeks the heights must give up some sleep.", original: "مَنْ طَلَبَ العُلَا سَهِرَ اللَّيَالِي", source: "Imam al-Shafi'i" },
+    { text: "A sword's edge comes from the grindstone; the plum blossom's scent comes from the bitter cold.", original: "寶劍鋒從磨礪出，梅花香自苦寒來", source: "Chinese saying" },
+    { text: "Persistence is power.", original: "継続は力なり", source: "Japanese proverb" },
+    { text: "Every success has its price.", original: "Jer basuki mawa beya", source: "Javanese proverb" },
+
+    // Well-known people
+    { text: "Knowing is not enough; we must apply. Willing is not enough; we must do.", original: "Es ist nicht genug zu wissen, man muß auch anwenden; es ist nicht genug zu wollen, man muß auch tun", source: "Johann Wolfgang von Goethe" },
+    { text: "Victory belongs to the most persevering.", original: "La victoire appartient au plus persévérant", source: "Napoleon Bonaparte" },
+    { text: "The best way out is always through.", source: "Robert Frost" },
+    { text: "Do what you can, with what you have, where you are.", source: "Theodore Roosevelt" },
+    { text: "You must do the thing you think you cannot do.", source: "Eleanor Roosevelt" },
+    { text: "Never give in, never give in, never, never, never.", source: "Winston Churchill" },
+    { text: "Don't quit. Suffer now and live the rest of your life as a champion.", source: "Muhammad Ali" },
+    { text: "I've failed over and over and over again in my life. And that is why I succeed.", source: "Michael Jordan" },
+    { text: "Be so good they can't ignore you.", source: "Steve Martin" },
+    { text: "Never give up. Today is hard, tomorrow will be worse, but the day after tomorrow will be sunshine.", source: "Jack Ma" },
+    { text: "Discipline equals freedom.", source: "Jocko Willink" },
+    { text: "You are in danger of living a life so comfortable and soft that you will die without ever realizing your true potential.", source: "David Goggins" },
+  ],
 };
 
 // Greetings — the part between *asterisks* is shown in the accent color.
@@ -286,15 +370,19 @@ const quoteEl = document.getElementById("quote");
 const messageEl = document.getElementById("message");
 const originEl = document.getElementById("origin");
 const dateEl = document.getElementById("date");
-const anotherBtn = document.getElementById("another");
-const sparkleEl = anotherBtn.querySelector(".sparkle");
+const hugBtn = document.getElementById("hug");
+const heartEl = hugBtn.querySelector(".heart");
+const pushBtn = document.getElementById("push");
+const pushArrowEl = pushBtn.querySelector(".push-arrow");
 const orbEl = document.getElementById("orb");
 const starsEl = document.getElementById("stars");
+const embersEl = document.getElementById("embers");
 const faviconEl = document.getElementById("favicon");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let currentPeriod = null;
 let currentMessage = "";
+let currentKind = "warm"; // "warm", or "cold" after "Give me a push"
 let isChanging = false;
 
 // Keys are prefixed with the repo name: all GitHub Pages sites of one account share storage.
@@ -325,7 +413,10 @@ function randomItem(list) {
 
 function loadSeenMessages() {
   try {
-    return new Set(JSON.parse(localStorage.getItem(SEEN_KEY)) ?? []);
+    const saved = JSON.parse(localStorage.getItem(SEEN_KEY)) ?? [];
+    // Forget messages that have since been removed from the lists
+    const known = new Set(Object.values(messages).flat().map((entry) => toEntry(entry).text));
+    return new Set(saved.filter((text) => known.has(text)));
   } catch {
     return new Set(); // storage blocked or unreadable — just remember during this visit
   }
@@ -361,19 +452,27 @@ function renderGreeting(template) {
     return em;
   });
   greetingEl.replaceChildren(...parts);
-  document.title = template.replaceAll("*", "").replace(/,$/, ""); // "Morning, sunshine"
 }
 
 // Entries are either a plain string or an object { text, original?, source }
-function pickMessage(period) {
-  const pool = [...messages.any, ...messages.ancient, ...messages.figures, ...messages[period]].map(
-    (entry) => (typeof entry === "string" ? { text: entry } : entry)
-  );
+function toEntry(entry) {
+  return typeof entry === "string" ? { text: entry } : entry;
+}
+
+// "warm" is the usual mix for this time of day; "cold" is the "Give me a push" list
+function messagesFor(kind, period) {
+  if (kind === "cold") return messages.cold;
+  return [...messages.any, ...messages.ancient, ...messages.figures, ...messages[period]];
+}
+
+function pickMessage(kind, period) {
+  const pool = messagesFor(kind, period).map(toEntry);
 
   let unseen = pool.filter((entry) => !seenMessages.has(entry.text));
   if (unseen.length === 0) {
-    // Every message has been shown: start a new round, without repeating the current one right away
-    seenMessages.clear();
+    // Every message in this list has been shown: start a new round of it,
+    // without repeating the current one right away
+    for (const entry of pool) seenMessages.delete(entry.text);
     unseen = pool.filter((entry) => entry.text !== currentMessage);
   }
 
@@ -421,12 +520,15 @@ function renderMessage(entry, startDelay = 0) {
   }
 }
 
-function changeMessage() {
+function changeMessage(kind = "warm") {
   if (isChanging) return;
   isChanging = true;
   quoteEl.classList.add("is-leaving");
   setTimeout(() => {
-    renderMessage(pickMessage(currentPeriod));
+    // "Give me a push" turns the page dark and hides the greeting; "Give me a hug" brings it back
+    currentKind = kind;
+    document.body.classList.toggle("is-push", kind === "cold");
+    renderMessage(pickMessage(kind, currentPeriod));
     quoteEl.classList.remove("is-leaving");
     isChanging = false;
     placeOrb(new Date()); // a longer message can push the text up — make room if needed
@@ -481,6 +583,25 @@ function createStars(count) {
   starsEl.append(fragment);
 }
 
+// Small sparks for the dark "Give me a push" sky, each with its own size, speed and path
+function createEmbers(count) {
+  const fragment = document.createDocumentFragment();
+  for (let i = 0; i < count; i++) {
+    const ember = document.createElement("span");
+    ember.className = "ember";
+    ember.style.setProperty("--x", `${(Math.random() * 100).toFixed(1)}%`);
+    ember.style.setProperty("--size", `${(Math.random() * 2.5 + 1.5).toFixed(1)}px`);
+    ember.style.setProperty("--duration", `${(Math.random() * 7 + 8).toFixed(1)}s`);
+    ember.style.setProperty("--delay", `${(-Math.random() * 15).toFixed(1)}s`); // already mid-flight
+    ember.style.setProperty("--rise", `${Math.round(Math.random() * 40 + 50)}vh`);
+    ember.style.setProperty("--drift", `${Math.round(Math.random() * 120 - 60)}px`);
+    ember.style.setProperty("--sway", `${(Math.random() * 2 + 2.5).toFixed(1)}s`);
+    ember.style.setProperty("--peak", (Math.random() * 0.5 + 0.4).toFixed(2));
+    fragment.append(ember);
+  }
+  embersEl.append(fragment);
+}
+
 function setFavicon(period) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${favicons[period]}</text></svg>`;
   faviconEl.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
@@ -505,8 +626,8 @@ function update() {
     renderGreeting(useTimeGreeting ? `Good *${period}*,` : friendlyGreeting);
     setFavicon(period);
 
-    if (isFirstLoad) renderMessage(pickMessage(period), 550);
-    else changeMessage();
+    if (isFirstLoad) renderMessage(pickMessage("warm", period), 550);
+    else if (currentKind === "warm") changeMessage(); // a push stays on screen until the visitor moves on
   }
 }
 
@@ -520,16 +641,33 @@ function scheduleNextMinute() {
   }, msUntilNextMinute);
 }
 
-anotherBtn.addEventListener("click", () => {
-  changeMessage();
+hugBtn.addEventListener("click", () => {
+  changeMessage("warm");
   if (!reducedMotion.matches) {
-    sparkleEl.animate(
+    // A little heartbeat
+    heartEl.animate(
       [
-        { transform: "rotate(0deg) scale(1)" },
-        { transform: "rotate(180deg) scale(1.3)" },
-        { transform: "rotate(360deg) scale(1)" },
+        { transform: "scale(1)" },
+        { transform: "scale(1.3)" },
+        { transform: "scale(0.95)" },
+        { transform: "scale(1.15)" },
+        { transform: "scale(1)" },
       ],
-      { duration: 700, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)" }
+      { duration: 700, easing: "ease-in-out" }
+    );
+  }
+});
+
+pushBtn.addEventListener("click", () => {
+  changeMessage("cold");
+  if (!reducedMotion.matches) {
+    pushArrowEl.animate(
+      [
+        { transform: "translateY(0)" },
+        { transform: "translateY(-6px)" },
+        { transform: "translateY(0)" },
+      ],
+      { duration: 500, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)" }
     );
   }
 });
@@ -538,6 +676,7 @@ window.addEventListener("resize", () => placeOrb(new Date(), true));
 document.fonts?.ready.then(() => placeOrb(new Date())); // text size settles once fonts load
 
 createStars(90);
+createEmbers(28);
 update();
 scheduleNextMinute();
 

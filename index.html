@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hello, you</title>
-  <meta name="description" content="A little wholesome note for whoever needs it.">
+  <title>A little hello</title>
+  <meta name="description" content="A little wholesome note for whoever needs it — a hug or a push.">
+  <!-- Used for the preview when the link is shared -->
+  <meta property="og:title" content="A little hello">
+  <meta property="og:description" content="A little wholesome note for whoever needs it — a hug or a push.">
   <link rel="icon" id="favicon" href="data:,">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +25,8 @@
     <div class="cloud" style="--top: 14%; --x: 8%;  --w: 280px; --speed: 150s; --delay: -40s"></div>
     <div class="cloud" style="--top: 36%; --x: 70%; --w: 180px; --speed: 190s; --delay: -125s"></div>
     <div class="cloud" style="--top: 74%; --x: 30%; --w: 240px; --speed: 170s; --delay: -85s"></div>
+    <!-- Rising embers, only shown after "Give me a push" -->
+    <div class="embers" id="embers"></div>
   </div>
 
   <main>
@@ -31,12 +36,22 @@
       <p class="message" id="message">may good things happen to you.</p>
       <p class="origin" id="origin"></p>
     </div>
-    <button type="button" class="another reveal" id="another" style="--delay: 1000ms">
-      <svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10Z"/>
-      </svg>
-      Tell me another
-    </button>
+    <div class="actions reveal" style="--delay: 1000ms">
+      <!-- Warm words, the usual mix for this time of day -->
+      <button type="button" class="action" id="hug">
+        <svg class="heart" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21c-.3 0-.6-.1-.8-.3C6.4 16.6 2 12.9 2 8.6 2 5.5 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.5C13 4 14.7 3 16.6 3 19.6 3 22 5.5 22 8.6c0 4.3-4.4 8-9.2 12.1-.2.2-.5.3-.8.3Z"/>
+        </svg>
+        Give me a hug
+      </button>
+      <!-- Firmer words, only for visitors who ask for them -->
+      <button type="button" class="action" id="push">
+        <svg class="push-arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3l7.5 8.5h-4.75V21h-5.5v-9.5H4.5L12 3Z"/>
+        </svg>
+        Give me a push
+      </button>
+    </div>
   </main>
 
   <script src="script.js"></script>
