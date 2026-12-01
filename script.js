@@ -70,6 +70,18 @@ const messages = {
     "you might be the reason someone smiled today.",
     "hope looks good on you.",
     "you were made for brighter days.",
+    "someday you'll look back and be so glad you kept going.",
+    "your laugh is one of the world's good things.",
+    "even on cloudy days, the sun hasn't gone anywhere.",
+    "what's meant for you won't pass you by.",
+    "you're allowed to take up space.",
+    "it's never too late to bloom.",
+    "your soft heart is a strength, not a weakness.",
+    "the light in you has never gone out.",
+    "joy is still possible, even now.",
+    "there's so much love out there with your name on it.",
+    "the people who love you are cheering for you.",
+    "you're going to be okay. Really.",
   ],
 
   // Old sayings from civilizations around the world.
@@ -119,6 +131,13 @@ const messages = {
     { text: "good fortune comes to the home where there is laughter.", original: "笑う門には福来る", source: "Japanese proverb" },
     { text: "when the worst is over, good times will come.", original: "否極泰來", source: "Chinese proverb" },
     { text: "just when the road seems to end, a new village appears among the willows and flowers.", original: "山重水複疑無路，柳暗花明又一村", source: "Lu You, Song dynasty" },
+    { text: "heavy or light, we carry it together.", original: "Berat sama dipikul, ringan sama dijinjing", source: "Indonesian proverb" },
+    { text: "to live is to shine for others.", original: "Urip iku urup", source: "Javanese saying" },
+    { text: "teach one another, love one another, care for one another.", original: "Silih asah, silih asih, silih asuh", source: "Sundanese saying" },
+    { text: "patience is the key to relief.", original: "الصَّبْرُ مِفْتَاحُ الفَرَجِ", source: "Arabic proverb" },
+    { text: "the world lives on hope.", original: "دنیا به امید زنده است", source: "Persian proverb" },
+    { text: "turn your face to the sun, and the shadows will fall behind you.", original: "Hurihia tō aroaro ki te rā, tukuna tō ātārangi kia taka ki muri i a koe", source: "Māori proverb" },
+    { text: "with patience, there's a warm meal at the end.", original: "Kapag may tiyaga, may nilaga", source: "Filipino proverb" },
   ],
 
   // Quotes from well-known people, shown the same way as the old sayings.
@@ -131,6 +150,9 @@ const messages = {
     { text: "alone we can do so little; together we can do so much.", source: "Helen Keller" },
     { text: "sometimes our light goes out, but is blown again into flame by an encounter with another human being.", source: "Albert Schweitzer" },
     { text: "because you are alive, everything is possible.", source: "Thich Nhat Hanh" },
+    { text: "often when you think you're at the end of something, you're at the beginning of something else.", source: "Fred Rogers" },
+    { text: "in spite of everything, I still believe that people are really good at heart.", source: "Anne Frank" },
+    { text: "laughter is sunshine; it chases winter from the human face.", original: "Le rire, c'est le soleil : il chasse l'hiver du visage humain", source: "Victor Hugo, Les Misérables" },
   ],
   morning: [
     "may today be kind to you.",
@@ -157,6 +179,9 @@ const messages = {
     { text: "of each day make a feast of rejoicing.", source: "Epic of Gilgamesh, Mesopotamia" },
     "every sunrise is proof that things can begin again.",
     "the sun came back for you, just like it always does.",
+    "the birds are already singing for your new day.",
+    "whatever today brings, you won't face it alone.",
+    { text: "starting is already half the journey.", original: "시작이 반이다", source: "Korean proverb" },
   ],
   afternoon: [
     "hope your day is going gently.",
@@ -182,6 +207,9 @@ const messages = {
     "you're closer to the end of the day than the start.",
     "may the afternoon sun warm your heart.",
     "the best part of today might still be on its way.",
+    "there's still plenty of sunlight left in today.",
+    "you're allowed to enjoy the little moments in between.",
+    "someone is probably thinking of you fondly right now.",
   ],
   evening: [
     "you did enough today.",
@@ -199,6 +227,10 @@ const messages = {
     "look up for a moment, the sky is painting something just for you.",
     "the day is softening, and you can too.",
     { text: "clouds come floating into my life, no longer to carry rain or usher storm, but to add color to my sunset sky.", source: "Rabindranath Tagore" },
+    "may your home feel warm tonight.",
+    "the evening is here to hold you gently.",
+    "today counted, even the quiet parts.",
+    { text: "there is nothing like staying at home for real comfort.", source: "Jane Austen, Emma" },
   ],
   night: [
     "rest well, tomorrow can wait.",
@@ -220,6 +252,13 @@ const messages = {
     "the stars came out just to keep you company.",
     { text: "isn't it nice to think that tomorrow is a new day with no mistakes in it yet?", source: "L.M. Montgomery, Anne of Green Gables" },
     { text: "faith is the bird that feels the light and sings when the dawn is still dark.", source: "Rabindranath Tagore" },
+    "tomorrow has good things waiting, so rest up for them.",
+    "the night sky is full of wishes, and one of them is for you.",
+    "may tomorrow greet you kindly.",
+    { text: "if you shed tears when you miss the sun, you also miss the stars.", source: "Rabindranath Tagore" },
+    { text: "may we all live long, and share the same lovely moon though a thousand miles apart.", original: "但願人長久，千里共嬋娟", source: "Su Shi, Song dynasty" },
+    { text: "tomorrow, a new wind will blow.", original: "明日は明日の風が吹く", source: "Japanese proverb" },
+    { text: "a good laugh and a long sleep are the best cures in the doctor's book.", original: "Gáire maith agus codladh fada, an dá leigheas is fearr i leabhar an dochtúra", source: "Irish proverb" },
   ],
 };
 
@@ -258,8 +297,13 @@ let currentPeriod = null;
 let currentMessage = "";
 let isChanging = false;
 
-// The key is prefixed with the repo name: all GitHub Pages sites of one account share storage.
+// Keys are prefixed with the repo name: all GitHub Pages sites of one account share storage.
 const VISITED_KEY = "a-little-hello:visited";
+const SEEN_KEY = "a-little-hello:seen";
+
+// Messages already shown, so every message appears once before any of them repeats.
+// Kept in the visitor's own browser, so it also carries over a refresh.
+const seenMessages = loadSeenMessages();
 
 // Decided once per visit, so the greeting stays put while the messages change
 const isReturningVisitor = rememberVisit();
@@ -279,8 +323,25 @@ function randomItem(list) {
   return list[Math.floor(Math.random() * list.length)];
 }
 
+function loadSeenMessages() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(SEEN_KEY)) ?? []);
+  } catch {
+    return new Set(); // storage blocked or unreadable — just remember during this visit
+  }
+}
+
+function saveSeenMessages() {
+  try {
+    localStorage.setItem(SEEN_KEY, JSON.stringify([...seenMessages]));
+  } catch {
+    // storage blocked — the list still works until the page is closed
+  }
+}
+
 // Returns true if this browser has opened the page before, then remembers this visit.
-// Only a "yes" flag is kept in the visitor's own browser; nothing is sent anywhere.
+// Only a "yes" flag and the list of messages already shown are kept in the visitor's
+// own browser; nothing is sent anywhere.
 function rememberVisit() {
   try {
     const hasVisited = localStorage.getItem(VISITED_KEY) === "yes";
@@ -305,10 +366,21 @@ function renderGreeting(template) {
 
 // Entries are either a plain string or an object { text, original?, source }
 function pickMessage(period) {
-  const pool = [...messages.any, ...messages.ancient, ...messages.figures, ...messages[period]]
-    .map((entry) => (typeof entry === "string" ? { text: entry } : entry))
-    .filter((entry) => entry.text !== currentMessage);
-  return randomItem(pool);
+  const pool = [...messages.any, ...messages.ancient, ...messages.figures, ...messages[period]].map(
+    (entry) => (typeof entry === "string" ? { text: entry } : entry)
+  );
+
+  let unseen = pool.filter((entry) => !seenMessages.has(entry.text));
+  if (unseen.length === 0) {
+    // Every message has been shown: start a new round, without repeating the current one right away
+    seenMessages.clear();
+    unseen = pool.filter((entry) => entry.text !== currentMessage);
+  }
+
+  const entry = randomItem(unseen);
+  seenMessages.add(entry.text);
+  saveSeenMessages();
+  return entry;
 }
 
 function renderMessage(entry, startDelay = 0) {
